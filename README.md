@@ -1,6 +1,6 @@
 # No closed-form formula for Stiefel geodesics
 
-A Lean 4 formalization of *No closed-form formula for Stiefel geodesics* by Rongbiao Thomas Wang and Lek-Heng Lim, manuscript version.
+A Lean 4 formalization of *No closed-form formula for Stiefel geodesics* by Rongbiao Thomas Wang and Lek-Heng Lim.
 
 For the real Stiefel manifold with its canonical metric, let $n \geq 4$ and $2 \leq k \leq n-2$. For every $\rho>0$, the proof constructs a fixed frame $X$, a tangent vector $H$ at $X$, and an elementary real-analytic curve of frames $Y(s)$. Near $s=0$, the endpoints have distance less than $\rho$ and the minimizing geodesic $\gamma_s$ is unique. **The same curve rules out formulas for all four quantities in (3.1).**
 

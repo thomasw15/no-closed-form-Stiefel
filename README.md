@@ -11,6 +11,13 @@ For the real Stiefel manifold with its canonical metric, let $n \geq 4$ and $2 \
 | Distance | $d(X,Y(s))$ |
 | Parallel transport | $[P_{X,Y(s)}(H)]_{3,1}$ |
 
+## Fixed Painlevé solution
+
+[Stiefel.Painleve.corollary](Stiefel/Painleve.lean) proves that none of the four functions above is quasi-Liouvillian over $\mathbb{C}(s)(u,u',u'',\ldots)$ when $u$ is one fixed meromorphic solution of any of the [six Painlevé equations, DLMF 32.2.1–32.2.6](https://dlmf.nist.gov/32.2#i). The parameters are arbitrary constants. A denominator must be nonzero as a germ, so an isolated zero or pole at the origin is allowed.
+
+- [Painleve.lean](Stiefel/Painleve.lean) defines the coefficient field explicitly and gives the complex-variable statement `Stiefel.Painleve.complex_corollary`. [PainleveComplex.lean](Stiefel/PainleveComplex.lean) proves that restriction to the real parameter preserves differentiation and detects equality of complex meromorphic germs.
+- [PainleveCorollary.lean](Stiefel/PainleveCorollary.lean) proves the finite-tower and uniform conclusions. In particular, `Stiefel.Painleve.no_uniform_tower` allows the fixed solution and all of its derivatives as additional inputs on each test arc.
+
 ## Reproduce the verification
 
 Install [Elan](https://github.com/leanprover/elan) and Git. From the directory containing `lakefile.toml`, run
@@ -60,4 +67,13 @@ The formalization follows the witness in Section 3 and uses several alternative 
 5. **Local minimality.** [GeoEnergy.lean](Stiefel/GeoEnergy.lean) and [GeoMinimal.lean](Stiefel/GeoMinimal.lean) prove a direct comparison for squared speed below $1/2048$. [Distance.lean](Stiefel/Distance.lean) identifies the minimizing geodesic and its initial velocity. [Length.lean](Stiefel/Length.lean) proves equality with the infimum of integrated lengths over continuously differentiable joining curves, including curves with stationary points.
 6. **Recovery.** The logarithm entry recovers $x$ by exponentiation. The [midpoint](Stiefel/Midpoint.lean) and transport entries each give a nonzero quadratic for $x$. Differentiating the squared speed as a function of $s$ recovers the logarithm entry from the distance. [Inputs.lean](Stiefel/Inputs.lean) proves that substituting the elementary endpoint entries preserves obtainability.
 
-The scope is the real canonical Stiefel theorem. The special-function corollary and the other manifold models in later sections are outside this project.
+### Proof of the Painlevé corollary
+
+The Lean proof uses a local algebraic argument in place of the manuscript’s analytic continuation step. It requires no assumption about global continuation of Painlevé solutions.
+
+1. [Conjugate descent](Stiefel/PainleveConjugates.lean) shows that a hypothetical algebraic dependence would give an element $w$ of the two-generator field $K(u,u')$ that is transcendental over the maximal differential subfield $K$ and algebraic over $K(x)$. Here $x$ is the inverse phase denoted by $y$ in the corollary.
+2. [Critical coordinates](Stiefel/PainleveCritical.lean) give a parameter $T$ for which both $DT$ and $Dw$ have simple poles at $T=0$. [Ramification](Stiefel/PainleveRamification.lean) constructs a valuation above this point. Normalizing the order so that differentiation lowers nonzero orders by one gives $Dw$ order $-1/2$.
+3. The regular coordinates for [Painlevé I–IV](Stiefel/PainleveLow.lean) and [V–VI](Stiefel/PainleveHigh.lean) express the solution as a quotient of elements whose derivatives of every order are regular. [Integer orders](Stiefel/PainleveInteger.lean) then force the order of $Dw$ to be an integer. [PainleveLocal.lean](Stiefel/PainleveLocal.lean) proves the contradiction.
+4. [PainleveExtension.lean](Stiefel/PainleveExtension.lean) proves the inverse is transcendental over the enlarged coefficient field and supplies the exclusion used to recover all four outputs.
+
+The project covers the real canonical Stiefel theorem and the fixed-solution Painlevé corollary. The separate special-function corollary and other manifold models remain outside its scope.

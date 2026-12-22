@@ -1,5 +1,6 @@
 import Stiefel.Uniform
 import Stiefel.GeoConnection
+import Stiefel.Painleve
 
 /-!
 # No closed-form formula for Stiefel geodesics
